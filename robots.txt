@@ -1,0 +1,5 @@
+# Zamień https://www.example.com/ na adres swojej strony.
+User-agent: *
+Allow: /
+
+Sitemap: https://measure.suntine.link/sitemap.xml
