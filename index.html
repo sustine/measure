@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomiar ze zdjęcia online – zmierz obiekt na zdjęciu według skali</title>
+<meta name="claude:search" content="Narzędzie do mierzenia obiektów na zdjęciu na podstawie skali, po polsku i po angielsku (Measure from Photo): wczytujesz fotografię, zaznaczasz wzorzec o znanej długości (np. linijkę), a potem mierzysz odcinki, prostokąty, okręgi, pola wielokątów i kąty. Ciemny stół pomiarowy z lupą, zoomem, przełącznikiem języka PL/EN i listą wyników w cm, mm, m lub calach. Pod narzędziem jest sekcja pytań i odpowiedzi o pomiarze ze zdjęcia. Podobne do miarki ekranowej lub kalkulatora wymiarów ze zdjęcia.">
+<!-- SEO: adres strony https://measure.suntine.link/ (ten sam w sitemap.xml i robots.txt) -->
+<meta name="description" content="Darmowy pomiar ze zdjęcia online. Wczytaj fotografię, zaznacz przedmiot o znanej długości jako skalę i zmierz długość, szerokość, średnicę, pole powierzchni oraz kąt dowolnego obiektu. Wyniki w mm, cm, m i calach, bez instalacji i bez wysyłania zdjęcia na serwer.">
+<meta name="keywords" content="pomiar ze zdjęcia, zmierz obiekt na zdjęciu, mierzenie na zdjęciu, pomiar odległości na zdjęciu, linijka online, miarka online, skala zdjęcia, wymiary ze zdjęcia, pole powierzchni ze zdjęcia, kalkulator wymiarów, measure image online, measure object in photo, image measurement tool, photo ruler, measure distance in picture">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Pomiar ze zdjęcia">
+<meta name="theme-color" content="#f5b400">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://measure.suntine.link/">
+<link rel="alternate" hreflang="pl" href="https://measure.suntine.link/">
+<link rel="alternate" hreflang="en" href="https://measure.suntine.link/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://measure.suntine.link/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pomiar ze zdjęcia">
+<meta property="og:title" content="Pomiar ze zdjęcia online – zmierz obiekt według skali">
+<meta property="og:description" content="Zaznacz na zdjęciu przedmiot o znanej długości i zmierz wszystko inne: długość, średnicę, pole i kąt. Za darmo, w przeglądarce.">
+<meta property="og:url" content="https://measure.suntine.link/">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://measure.suntine.link/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pomiar ze zdjęcia: ołówek, moneta i linijka z naniesionymi wymiarami w centymetrach">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pomiar ze zdjęcia online – zmierz obiekt według skali">
+<meta name="twitter:description" content="Zaznacz na zdjęciu przedmiot o znanej długości i zmierz wszystko inne: długość, średnicę, pole i kąt.">
+<meta name="twitter:image" content="https://measure.suntine.link/og-image.png">
+<meta name="twitter:image:alt" content="Pomiar ze zdjęcia: ołówek, moneta i linijka z naniesionymi wymiarami w centymetrach">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pomiar ze zdjęcia",
+  "alternateName": "Measure from Photo",
+  "url": "https://measure.suntine.link/",
+  "image": "https://measure.suntine.link/og-image.png",
+  "description": "Narzędzie online do mierzenia obiektów na zdjęciu na podstawie skali: długość, szerokość, średnica, pole powierzchni, obwód i kąt.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (przeglądarka internetowa)",
+  "browserRequirements": "Requires JavaScript and HTML5 canvas",
+  "inLanguage": ["pl", "en"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+  "featureList": [
+    "Kalibracja skali na obiekcie o znanej długości",
+    "Pomiar długości odcinka",
+    "Pomiar prostokąta: szerokość, wysokość, pole",
+    "Pomiar okręgu: średnica i pole",
+    "Pole i obwód wielokąta",
+    "Pomiar kąta",
+    "Jednostki: mm, cm, m, cale, stopy",
+    "Lupa i zoom do precyzyjnego zaznaczania",
+    "Zdjęcie nie opuszcza przeglądarki"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "pl",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Jak zmierzyć obiekt na zdjęciu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wczytaj zdjęcie, wybierz narzędzie Skala i przeciągnij wzdłuż przedmiotu o znanej długości, np. linijki. Wpisz jego rzeczywistą długość w panelu po prawej. Potem mierz narzędziami Odcinek, Prostokąt, Okrąg, Pole i Kąt, a wyniki pojawią się na zdjęciu i na liście pomiarów."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czego użyć jako skali, jeśli nie mam linijki?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Każdego przedmiotu o znanym wymiarze, który leży w tej samej płaszczyźnie co mierzony obiekt. Dobrze sprawdzają się: kartka A4 (210 × 297 mm), karta płatnicza (85,6 × 54 mm), moneta 5 zł (średnica 24 mm) albo rozwinięta miarka zwijana."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Jak dokładny jest pomiar ze zdjęcia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dokładność zależy głównie od zdjęcia. Fotografuj na wprost, z wzorcem w tej samej odległości od aparatu co mierzony przedmiot, i zaznaczaj wzorzec na całej długości. Pomyłka o 1 piksel przy wzorcu długości 500 pikseli to tylko 0,2% błędu, a lupa i zoom pozwalają trafić w krawędź co do piksela."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dlaczego wynik różni się od rzeczywistego wymiaru?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Najczęstsze przyczyny to zdjęcie zrobione pod kątem (perspektywa skraca wymiary w głąb kadru), wzorzec leżący bliżej lub dalej od aparatu niż mierzony obiekt oraz zniekształcenia obiektywu szerokokątnego przy krawędziach kadru. Zrób zdjęcie prostopadle, z większej odległości, i mierz bliżej środka kadru."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy mogę obliczyć pole powierzchni ze zdjęcia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak. Narzędzie Prostokąt podaje szerokość, wysokość i pole, Okrąg podaje średnicę i pole koła, a narzędzie Pole mierzy powierzchnię i obwód dowolnego wielokąta: wystarczy kliknąć kolejne wierzchołki. Wyniki są w mm², cm², m² lub calach kwadratowych."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Jak zmierzyć kąt na zdjęciu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wybierz narzędzie Kąt i kliknij kolejno koniec pierwszego ramienia, wierzchołek i koniec drugiego ramienia. Kąt jest podawany w stopniach i nie wymaga ustawiania skali."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy moje zdjęcie jest wysyłane na serwer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nie. Zdjęcie jest otwierane i przetwarzane wyłącznie w Twojej przeglądarce. Nie trafia na żaden serwer i znika po zamknięciu strony."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Jakie formaty zdjęć są obsługiwane?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Każdy format, który otwiera Twoja przeglądarka: JPG, PNG, WebP i GIF. Zdjęcia HEIC z iPhone’a otworzysz w Safari; w innych przeglądarkach zapisz je najpierw jako JPG. Zdjęcie możesz wczytać przyciskiem, przeciągnąć na stronę albo wkleić skrótem Ctrl+V."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy narzędzie działa na telefonie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak. Na telefonie i tablecie powiększasz zdjęcie dwoma palcami, a punkty pomiaru zaznaczasz stuknięciem lub przeciągnięciem. Lupa pokazuje miejsce pod palcem."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy pomiar ze zdjęcia jest darmowy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak, narzędzie jest bezpłatne, nie wymaga rejestracji ani instalacji. Wyniki możesz skopiować do schowka albo zapisać zdjęcie z naniesionymi wymiarami."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Układ: pasek narzędzi po lewej, ciemny stół pomiarowy w środku, panel skali i wyników po prawej */
+  --bg:#e6e8eb;
+  --panel:#f7f8fa;
+  --ink:#15181d;
+  --muted:#59626e;
+  --line:#d0d5dc;
+  --accent:#f5b400;
+  --accent-ink:#1b1500;
+  --stage:#272b32;
+  --warn-bg:#fff3cf;
+  --warn-ink:#6b4a00;
+  --ok-bg:#e1f3e8;
+  --ok-ink:#155c38;
+  --danger:#b8402c;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1115; --panel:#171a1f; --ink:#e6e9ee; --muted:#97a0ac; --line:#2a2f37;
+    --stage:#0a0c0f; --warn-bg:#3a2e0c; --warn-ink:#ffd772; --ok-bg:#12301f; --ok-ink:#7fe0aa; --danger:#f07a63;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --panel:#171a1f; --ink:#e6e9ee; --muted:#97a0ac; --line:#2a2f37;
+  --stage:#0a0c0f; --warn-bg:#3a2e0c; --warn-ink:#ffd772; --ok-bg:#12301f; --ok-ink:#7fe0aa; --danger:#f07a63;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--body)}
+.screen{height:100vh;height:100dvh;min-height:560px;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Header */
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.tape{width:34px;height:20px;border-radius:3px;flex:none;background:
+  repeating-linear-gradient(90deg,var(--accent-ink) 0 1px,transparent 1px 5px) bottom/100% 6px no-repeat,var(--accent)}
+.brand h1{font:700 22px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;margin:0;text-wrap:balance}
+.brand small{display:block;font:400 12px/1.2 var(--body);color:var(--muted);text-transform:none;letter-spacing:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:7px;background:transparent;cursor:pointer;font-weight:500;white-space:nowrap}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:7px;padding:2px;gap:2px}
+.lang button{border:0;background:transparent;cursor:pointer;font:500 12.5px/1 var(--mono);letter-spacing:.04em;padding:6px 9px;border-radius:5px;color:var(--muted)}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+
+/* App grid */
+.app{flex:1;min-height:0;display:grid;grid-template-columns:82px minmax(0,1fr) 330px}
+.tools{display:flex;flex-direction:column;gap:4px;padding:10px 8px;border-right:1px solid var(--line);background:var(--panel);overflow:auto}
+.tool{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border:1px solid transparent;border-radius:8px;background:transparent;cursor:pointer;font-size:11.5px;font-weight:500}
+.tool:hover{border-color:var(--line)}
+.tool svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tool kbd{font:500 10px/1 var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:1px 4px}
+.tool[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tool[aria-pressed="true"] kbd{color:var(--accent-ink);border-color:rgba(0,0,0,.25)}
+.tools .sep{height:1px;background:var(--line);margin:6px 4px}
+
+.stage{position:relative;background:var(--stage);min-width:0;min-height:0;overflow:hidden}
+#cv{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.overlay-txt{position:absolute;pointer-events:none;color:#eef1f5;background:rgba(10,12,15,.8);border-radius:7px;font-size:12.5px}
+.hint{left:12px;bottom:12px;max-width:min(620px,calc(100% - 24px));padding:8px 12px}
+.hint b{color:#ffd256;font-weight:600}
+.hint .keys{display:block;color:#aab3bf;font-size:11.5px;margin-top:2px}
+.badge{left:12px;top:12px;padding:6px 10px;font-size:12px;max-width:calc(100% - 210px)}
+.badge b{color:#ffd256}
+.zoombar{position:absolute;right:12px;top:12px;display:flex;align-items:center;gap:2px;background:rgba(10,12,15,.8);border-radius:7px;padding:3px;color:#eef1f5}
+.zoombar button{background:transparent;border:0;color:inherit;width:30px;height:28px;border-radius:5px;cursor:pointer;font:500 16px/1 var(--mono)}
+.zoombar button:hover{background:rgba(255,255,255,.1)}
+.zoombar span{font:500 12px/1 var(--mono);min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.drop{position:absolute;inset:10px;border:2px dashed var(--accent);border-radius:12px;display:none;place-items:center;background:rgba(10,12,15,.65);color:#fff;font:600 20px var(--display);letter-spacing:.04em;text-transform:uppercase;pointer-events:none}
+.stage.dragging .drop{display:grid}
+
+/* Panel */
+.panel{background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:16px;display:flex;flex-direction:column;gap:22px}
+.panel h2{font:700 15px/1 var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.panel h2 .btn{font:500 12.5px var(--body);letter-spacing:0;text-transform:none;padding:4px 9px}
+.status{border-radius:8px;padding:10px 12px;font-size:13px}
+.status b{display:block;font-weight:600;font-size:14px}
+.status.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.status.ok{background:var(--ok-bg);color:var(--ok-ink)}
+.status .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.fields{display:grid;grid-template-columns:1fr 96px;gap:8px;margin-top:10px}
+.fields label,.field label{grid-column:1/-1;font-size:12px;color:var(--muted);margin-bottom:-4px}
+input[type="number"],input[type="text"],select{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
+input[type="number"]{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.field{display:grid;gap:8px;margin-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;padding:8px 8px 8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;border-left:3px solid var(--accent)}
+.item.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.item .kind{font:500 10px/1 var(--mono);letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:3px 4px}
+.item .name{border:0;background:transparent;padding:2px 4px;font-weight:500;min-width:0}
+.item .name:focus{background:var(--bg)}
+.item .del{border:0;background:transparent;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;width:26px;height:26px;border-radius:5px}
+.item .del:hover{color:var(--danger);background:var(--bg)}
+.item .vals{grid-column:1/-1;font:500 13.5px/1.4 var(--mono);font-variant-numeric:tabular-nums;padding-left:2px}
+.empty{color:var(--muted);font-size:13px;padding:10px;border:1px dashed var(--line);border-radius:8px}
+details summary{cursor:pointer;font:700 15px/1 var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+details ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:13px;display:grid;gap:6px}
+.privacy{font-size:12px;color:var(--muted);margin:0}
+
+/* Toast & modal */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;max-width:calc(100% - 32px)}
+.toast.show{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:30;padding:16px}
+.modal.open{display:grid}
+.modal .box{background:var(--panel);border-radius:12px;padding:16px;max-width:min(960px,100%);max-height:calc(100% - 32px);overflow:auto;display:flex;flex-direction:column;gap:12px}
+.modal h3{margin:0;font:700 18px/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.modal img{max-width:100%;border-radius:6px;display:block}
+.modal textarea{width:min(640px,80vw);height:200px;font:13px var(--mono);padding:8px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}
+.modal p{margin:0;color:var(--muted);font-size:13px}
+
+@media (max-width: 860px){
+  .screen{height:auto;min-height:0}
+  .faq{padding:36px 16px 48px}
+  .faq h2{font-size:28px}
+  .app{display:flex;flex-direction:column}
+  .tools{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;padding:6px 8px}
+  .tool{min-width:66px}
+  .tools .sep{width:1px;height:auto;margin:4px 2px}
+  .stage{height:62vh;min-height:340px}
+  .panel{border-left:0;border-top:1px solid var(--line)}
+  .hint .keys{display:none}
+}
+/* FAQ */
+.faq{border-top:1px solid var(--line);background:var(--bg)}
+.faq-in{max-width:1120px;margin:0 auto;padding:56px 24px 72px}
+.faq h2{font:700 34px/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 12px;text-wrap:balance}
+.faq .lead{max-width:68ch;color:var(--muted);font-size:15.5px;margin:0 0 36px}
+.faq-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 48px;margin:0}
+.faq-item{border-top:1px solid var(--line);padding:18px 0 22px}
+.faq-item dt{font:600 16px/1.35 var(--body);margin:0 0 6px;display:flex;gap:12px}
+.faq-item dt::before{content:counter(faq,decimal-leading-zero);counter-increment:faq;font:500 12px/1.9 var(--mono);color:var(--muted);flex:none}
+.faq-item dd{margin:0 0 0 30px;color:var(--muted);font-size:14.5px;line-height:1.55;max-width:66ch}
+.faq-list{counter-reset:faq}
+@media (prefers-reduced-motion: reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="screen">
+<header class="top">
+  <div class="brand">
+    <span class="tape" aria-hidden="true"></span>
+    <h1><span data-i18n="title">Pomiar ze zdjęcia</span><small data-i18n="tagline">Zaznacz wzorzec o znanej długości, potem mierz wszystko inne</small></h1>
+  </div>
+  <div class="actions">
+    <input type="file" id="file" accept="image/*">
+    <label for="file" class="btn primary" id="openBtn" tabindex="0" role="button">
+      <svg viewBox="0 0 20 20"><path d="M3 14v3h14v-3M10 3v10M6 7l4-4 4 4"/></svg><span data-i18n="open">Wczytaj zdjęcie</span>
+    </label>
+    <button class="btn" id="undoBtn" type="button" data-i18n-title="undoTitle" title="Cofnij (Ctrl+Z)">
+      <svg viewBox="0 0 20 20"><path d="M7 4L3 8l4 4M3 8h9a4.5 4.5 0 0 1 0 9H9"/></svg><span data-i18n="undo">Cofnij</span>
+    </button>
+    <button class="btn" id="exportBtn" type="button">
+      <svg viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="12" rx="1.5"/><path d="M2.5 13l4-4 3 3 3-2 5 4"/></svg><span data-i18n="export">Obraz z pomiarami</span>
+    </button>
+    <button class="btn" id="demoBtn" type="button" data-i18n="demo">Przykład</button>
+    <div class="lang" role="group" data-i18n-aria="langAria" aria-label="Język">
+      <button type="button" data-lang="pl" aria-pressed="true" title="Polski">PL</button>
+      <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="app">
+  <nav class="tools" data-i18n-aria="toolsAria" aria-label="Narzędzia">
+    <button class="tool" type="button" data-tool="pan" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg><span data-i18n="t_pan">Przesuń</span><kbd>V</kbd>
+    </button>
+    <button class="tool" type="button" data-tool="calib" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1"/><path d="M6 8v4M9.5 8v2.5M13 8v4M16.5 8v2.5"/></svg><span data-i18n="t_calib">Skala</span><kbd>S</kbd>
+    </button>
+    <div class="sep" aria-hidden="true"></div>
+    <button class="tool" type="button" data-tool="line" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><path d="M5 19L19 5"/><path d="M3 17l4 4M17 3l4 4"/></svg><span data-i18n="t_line">Odcinek</span><kbd>L</kbd>
+    </button>
+    <button class="tool" type="button" data-tool="rect" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12"/></svg><span data-i18n="t_rect">Prostokąt</span><kbd>R</kbd>
+    </button>
+    <button class="tool" type="button" data-tool="circle" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12h8"/></svg><span data-i18n="t_circle">Okrąg</span><kbd>C</kbd>
+    </button>
+    <button class="tool" type="button" data-tool="poly" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M5 18L4 8l8-5 8 6-4 10z"/></svg><span data-i18n="t_poly">Pole</span><kbd>P</kbd>
+    </button>
+    <button class="tool" type="button" data-tool="angle" aria-pressed="false">
+      <svg viewBox="0 0 24 24"><path d="M3 19h18M3 19L15 5"/><path d="M9.5 19a6.5 6.5 0 0 0-2.2-4.9"/></svg><span data-i18n="t_angle">Kąt</span><kbd>A</kbd>
+    </button>
+  </nav>
+
+  <section class="stage" id="stage" data-i18n-aria="stageAria" aria-label="Zdjęcie do pomiaru">
+    <canvas id="cv"></canvas>
+    <div class="overlay-txt badge" id="badge" data-i18n-html="badge"><b>Przykładowe zdjęcie.</b> Skala ustawiona na linijce: 20 cm.</div>
+    <div class="zoombar">
+      <button type="button" id="zoomOut" data-i18n-aria="zoomOut" aria-label="Pomniejsz">−</button>
+      <span id="zoomInfo">100%</span>
+      <button type="button" id="zoomIn" data-i18n-aria="zoomIn" aria-label="Powiększ">+</button>
+      <button type="button" id="fitBtn" data-i18n-aria="fit" data-i18n-title="fitTitle" aria-label="Dopasuj do okna" title="Dopasuj (0)">⤢</button>
+    </div>
+    <div class="overlay-txt hint" id="hint"></div>
+    <div class="drop" data-i18n="drop">Upuść zdjęcie tutaj</div>
+  </section>
+
+  <aside class="panel">
+    <section>
+      <h2><span data-i18n="scaleH">Skala</span> <button class="btn" id="drawCalib" type="button" data-i18n="drawCalib">Zaznacz wzorzec</button></h2>
+      <div class="status warn" id="scaleStatus"></div>
+      <div class="fields">
+        <label for="calibLen" data-i18n="calibLenLabel">Rzeczywista długość wzorca</label>
+        <input type="number" id="calibLen" min="0" step="any" value="20" inputmode="decimal">
+        <select id="calibUnit" data-i18n-aria="calibUnitAria" aria-label="Jednostka wzorca">
+          <option value="mm">mm</option><option value="cm" selected>cm</option><option value="m">m</option>
+          <option value="in" data-i18n="u_in_short">cale</option><option value="ft" data-i18n="u_ft_short">stopy</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="unit" data-i18n="unitLabel">Pokazuj wyniki w</label>
+        <select id="unit">
+          <option value="mm" data-i18n="u_mm">milimetrach (mm)</option>
+          <option value="cm" data-i18n="u_cm" selected>centymetrach (cm)</option>
+          <option value="m" data-i18n="u_m">metrach (m)</option>
+          <option value="in" data-i18n="u_in">calach (in)</option>
+          <option value="ft" data-i18n="u_ft">stopach (ft)</option>
+        </select>
+      </div>
+    </section>
+
+    <section>
+      <h2><span data-i18n="measH">Pomiary</span> <span id="count" style="font-family:var(--mono);letter-spacing:0">0</span></h2>
+      <ul class="list" id="list"></ul>
+      <div class="row">
+        <button class="btn" id="copyBtn" type="button" data-i18n="copy">Kopiuj wyniki</button>
+        <button class="btn" id="clearBtn" type="button" data-i18n="clear">Usuń wszystkie</button>
+      </div>
+    </section>
+
+    <details>
+      <summary data-i18n="tipsH">Jak mierzyć dokładnie</summary>
+      <ul id="tips"></ul>
+    </details>
+    <p class="privacy" data-i18n="privacy">Zdjęcie jest przetwarzane tylko w Twojej przeglądarce i nigdzie nie jest wysyłane.</p>
+  </aside>
+</main>
+</div>
+
+<section class="faq" id="faq" aria-labelledby="faqTitle">
+  <div class="faq-in">
+    <h2 id="faqTitle" data-i18n="faqH">Pytania i odpowiedzi</h2>
+    <p class="lead" data-i18n="faqIntro">Pomiar ze zdjęcia działa jak linijka przyłożona do fotografii. Wystarczy, że na zdjęciu jest jeden przedmiot o znanym wymiarze: na jego podstawie narzędzie przelicza piksele na milimetry, centymetry, metry lub cale.</p>
+    <dl class="faq-list" id="faqList">
+      <div class="faq-item"><dt>Jak zmierzyć obiekt na zdjęciu?</dt><dd>Wczytaj zdjęcie, wybierz narzędzie Skala i przeciągnij wzdłuż przedmiotu o znanej długości, np. linijki. Wpisz jego rzeczywistą długość w panelu po prawej. Potem mierz narzędziami Odcinek, Prostokąt, Okrąg, Pole i Kąt, a wyniki pojawią się na zdjęciu i na liście pomiarów.</dd></div>
+      <div class="faq-item"><dt>Czego użyć jako skali, jeśli nie mam linijki?</dt><dd>Każdego przedmiotu o znanym wymiarze, który leży w tej samej płaszczyźnie co mierzony obiekt. Dobrze sprawdzają się: kartka A4 (210 × 297 mm), karta płatnicza (85,6 × 54 mm), moneta 5 zł (średnica 24 mm) albo rozwinięta miarka zwijana.</dd></div>
+      <div class="faq-item"><dt>Jak dokładny jest pomiar ze zdjęcia?</dt><dd>Dokładność zależy głównie od zdjęcia. Fotografuj na wprost, z wzorcem w tej samej odległości od aparatu co mierzony przedmiot, i zaznaczaj wzorzec na całej długości. Pomyłka o 1 piksel przy wzorcu długości 500 pikseli to tylko 0,2% błędu, a lupa i zoom pozwalają trafić w krawędź co do piksela.</dd></div>
+      <div class="faq-item"><dt>Dlaczego wynik różni się od rzeczywistego wymiaru?</dt><dd>Najczęstsze przyczyny to zdjęcie zrobione pod kątem (perspektywa skraca wymiary w głąb kadru), wzorzec leżący bliżej lub dalej od aparatu niż mierzony obiekt oraz zniekształcenia obiektywu szerokokątnego przy krawędziach kadru. Zrób zdjęcie prostopadle, z większej odległości, i mierz bliżej środka kadru.</dd></div>
+      <div class="faq-item"><dt>Czy mogę obliczyć pole powierzchni ze zdjęcia?</dt><dd>Tak. Narzędzie Prostokąt podaje szerokość, wysokość i pole, Okrąg podaje średnicę i pole koła, a narzędzie Pole mierzy powierzchnię i obwód dowolnego wielokąta: wystarczy kliknąć kolejne wierzchołki. Wyniki są w mm², cm², m² lub calach kwadratowych.</dd></div>
+      <div class="faq-item"><dt>Jak zmierzyć kąt na zdjęciu?</dt><dd>Wybierz narzędzie Kąt i kliknij kolejno koniec pierwszego ramienia, wierzchołek i koniec drugiego ramienia. Kąt jest podawany w stopniach i nie wymaga ustawiania skali.</dd></div>
+      <div class="faq-item"><dt>Czy moje zdjęcie jest wysyłane na serwer?</dt><dd>Nie. Zdjęcie jest otwierane i przetwarzane wyłącznie w Twojej przeglądarce. Nie trafia na żaden serwer i znika po zamknięciu strony.</dd></div>
+      <div class="faq-item"><dt>Jakie formaty zdjęć są obsługiwane?</dt><dd>Każdy format, który otwiera Twoja przeglądarka: JPG, PNG, WebP i GIF. Zdjęcia HEIC z iPhone’a otworzysz w Safari; w innych przeglądarkach zapisz je najpierw jako JPG. Zdjęcie możesz wczytać przyciskiem, przeciągnąć na stronę albo wkleić skrótem Ctrl+V.</dd></div>
+      <div class="faq-item"><dt>Czy narzędzie działa na telefonie?</dt><dd>Tak. Na telefonie i tablecie powiększasz zdjęcie dwoma palcami, a punkty pomiaru zaznaczasz stuknięciem lub przeciągnięciem. Lupa pokazuje miejsce pod palcem.</dd></div>
+      <div class="faq-item"><dt>Czy pomiar ze zdjęcia jest darmowy?</dt><dd>Tak, narzędzie jest bezpłatne, nie wymaga rejestracji ani instalacji. Wyniki możesz skopiować do schowka albo zapisać zdjęcie z naniesionymi wymiarami.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="box">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="row" style="margin:0;justify-content:flex-end"><button class="btn" id="modalClose" type="button" data-i18n="close">Zamknij</button></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   USTAWIENIA JĘZYKA / LANGUAGE SETTINGS
+   DEFAULT_LANG  – język domyślny strony / default page language:
+                   'pl' = polski, 'en' = English,
+                   'auto' = według języka przeglądarki (pl dla polskiej, inaczej en)
+   REMEMBER_LANG – true: zapamiętaj wybór użytkownika w przeglądarce
+                   (wtedy przy kolejnej wizycie ma on pierwszeństwo przed DEFAULT_LANG)
+   Adres z ?lang=en lub ?lang=pl zawsze wymusza język (używane w hreflang i sitemap.xml).
+   ===================================================================== */
+const DEFAULT_LANG = 'pl';
+const REMEMBER_LANG = true;
+
+const I18N = {
+  pl: {
+    locale: 'pl-PL',
+    title: 'Pomiar ze zdjęcia',
+    docTitle: 'Pomiar ze zdjęcia online – zmierz obiekt na zdjęciu według skali',
+    metaDesc: 'Darmowy pomiar ze zdjęcia online. Wczytaj fotografię, zaznacz przedmiot o znanej długości jako skalę i zmierz długość, szerokość, średnicę, pole powierzchni oraz kąt dowolnego obiektu. Wyniki w mm, cm, m i calach, bez instalacji i bez wysyłania zdjęcia na serwer.',
+    tagline: 'Zaznacz wzorzec o znanej długości, potem mierz wszystko inne',
+    open: 'Wczytaj zdjęcie', undo: 'Cofnij', undoTitle: 'Cofnij (Ctrl+Z)',
+    export: 'Obraz z pomiarami', demo: 'Przykład', langAria: 'Język',
+    toolsAria: 'Narzędzia', stageAria: 'Zdjęcie do pomiaru',
+    t_pan: 'Przesuń', t_calib: 'Skala', t_line: 'Odcinek', t_rect: 'Prostokąt', t_circle: 'Okrąg', t_poly: 'Pole', t_angle: 'Kąt',
+    tt_pan: 'Przesuń widok', tt_calib: 'Ustaw skalę', tt_line: 'Odcinek', tt_rect: 'Prostokąt', tt_circle: 'Okrąg', tt_poly: 'Pole wielokąta', tt_angle: 'Kąt',
+    short_line: 'ODC', short_rect: 'PROST', short_circle: 'OKR', short_poly: 'POLE', short_angle: 'KĄT',
+    badge: '<b>Przykładowe zdjęcie.</b> Skala ustawiona na linijce: 20 cm.',
+    zoomOut: 'Pomniejsz', zoomIn: 'Powiększ', fit: 'Dopasuj do okna', fitTitle: 'Dopasuj (0)',
+    drop: 'Upuść zdjęcie tutaj',
+    scaleH: 'Skala', drawCalib: 'Zaznacz wzorzec', calibLenLabel: 'Rzeczywista długość wzorca', calibUnitAria: 'Jednostka wzorca',
+    u_in_short: 'cale', u_ft_short: 'stopy',
+    unitLabel: 'Pokazuj wyniki w',
+    u_mm: 'milimetrach (mm)', u_cm: 'centymetrach (cm)', u_m: 'metrach (m)', u_in: 'calach (in)', u_ft: 'stopach (ft)',
+    measH: 'Pomiary', copy: 'Kopiuj wyniki', clear: 'Usuń wszystkie',
+    tipsH: 'Jak mierzyć dokładnie',
+    tips: [
+      'Wzorzec i mierzony obiekt powinny leżeć w tej samej płaszczyźnie, w tej samej odległości od aparatu.',
+      'Fotografuj prostopadle do powierzchni. Zdjęcie pod kątem skraca wymiary w głąb kadru.',
+      'Zaznacz wzorzec na całej długości: im dłuższy, tym mniejszy błąd.',
+      'Obiektyw szerokokątny wygina krawędzie kadru, więc mierz bliżej środka zdjęcia.',
+      'Lupa pojawia się podczas zaznaczania. Powiększ widok kółkiem myszy, aby trafić w krawędź co do piksela.',
+      'Punkty istniejących pomiarów można przeciągać. Shift prostuje linię do 0°, 45° i 90°.'
+    ],
+    privacy: 'Zdjęcie jest przetwarzane tylko w Twojej przeglądarce i nigdzie nie jest wysyłane.',
+    close: 'Zamknij',
+    hint_pan: '<b>Przesuń:</b> przeciągnij zdjęcie. Kółko myszy powiększa w miejscu kursora.',
+    hint_calib: '<b>Skala:</b> przeciągnij wzdłuż obiektu o znanej długości (np. linijki), a potem wpisz jego długość w panelu po prawej.',
+    hint_line: '<b>Odcinek:</b> przeciągnij albo kliknij początek i koniec. Shift prostuje do 0°/45°/90°.',
+    hint_rect: '<b>Prostokąt:</b> przeciągnij od narożnika do przeciwległego narożnika. Podaje szerokość, wysokość i pole.',
+    hint_circle: '<b>Okrąg:</b> kliknij środek i przeciągnij do krawędzi. Podaje średnicę i pole.',
+    hint_poly: '<b>Pole:</b> klikaj kolejne wierzchołki. Zakończ podwójnym kliknięciem, Enterem albo kliknięciem w pierwszy punkt.',
+    hint_angle: '<b>Kąt:</b> kliknij koniec pierwszego ramienia, wierzchołek i koniec drugiego ramienia.',
+    keys: 'Kółko: zoom · Spacja lub prawy przycisk + przeciągnij: przesuń · Esc: anuluj · Delete: usuń zaznaczony',
+    ref: 'wzorzec', refEnter: 'wzorzec: wpisz długość', area: 'pole', perim: 'obwód',
+    st_none_h: 'Skala nie jest ustawiona',
+    st_none: 'Wyniki są w pikselach. Kliknij „Zaznacz wzorzec” i przeciągnij wzdłuż obiektu o znanej długości.',
+    st_len_h: 'Wpisz długość wzorca', st_len: 'Zaznaczony wzorzec ma {px} px.',
+    st_ok: 'przeciągnij niebieskie punkty, aby poprawić',
+    empty: 'Brak pomiarów. Wybierz narzędzie po lewej i zaznacz obiekt na zdjęciu.',
+    nameAria: 'Nazwa pomiaru', del: 'Usuń pomiar',
+    toastCalib: 'Wpisz rzeczywistą długość zaznaczonego wzorca',
+    toastNoUndo: 'Nie ma czego cofnąć',
+    toastCleared: 'Usunięto wszystkie pomiary. Cofnij: Ctrl+Z',
+    toastCopied: 'Skopiowano wyniki do schowka',
+    toastNotImg: 'To nie jest plik graficzny. Wybierz JPG, PNG lub WebP.',
+    toastLoaded: 'Zdjęcie wczytane. Najpierw zaznacz wzorzec o znanej długości.',
+    toastFail: 'Nie udało się otworzyć pliku. Zapisz zdjęcie jako JPG lub PNG i spróbuj ponownie.',
+    resTitle: 'Wyniki pomiarów', resHint: 'Zaznacz tekst i skopiuj go (Ctrl+C).',
+    resScale: 'Skala: 1 {u} = {px} px (wzorzec {len} {cu})', resNoScale: 'Skala: nieustawiona (wyniki w pikselach)',
+    expTitle: 'Obraz z pomiarami',
+    expHint: 'Kliknij obraz prawym przyciskiem (na telefonie przytrzymaj) i wybierz „Zapisz obraz jako”.',
+    expDl: 'Pobierz PNG', expAlt: 'Zdjęcie z naniesionymi pomiarami', expFile: 'pomiar.png',
+    demo_pencil: 'Ołówek', demo_coin: 'Moneta', demo_note: 'Karteczka, bok',
+    faqH: "Pytania i odpowiedzi",
+    faqIntro: "Pomiar ze zdjęcia działa jak linijka przyłożona do fotografii. Wystarczy, że na zdjęciu jest jeden przedmiot o znanym wymiarze: na jego podstawie narzędzie przelicza piksele na milimetry, centymetry, metry lub cale.",
+    faq: [
+      [
+            "Jak zmierzyć obiekt na zdjęciu?",
+            "Wczytaj zdjęcie, wybierz narzędzie Skala i przeciągnij wzdłuż przedmiotu o znanej długości, np. linijki. Wpisz jego rzeczywistą długość w panelu po prawej. Potem mierz narzędziami Odcinek, Prostokąt, Okrąg, Pole i Kąt, a wyniki pojawią się na zdjęciu i na liście pomiarów."
+      ],
+      [
+            "Czego użyć jako skali, jeśli nie mam linijki?",
+            "Każdego przedmiotu o znanym wymiarze, który leży w tej samej płaszczyźnie co mierzony obiekt. Dobrze sprawdzają się: kartka A4 (210 × 297 mm), karta płatnicza (85,6 × 54 mm), moneta 5 zł (średnica 24 mm) albo rozwinięta miarka zwijana."
+      ],
+      [
+            "Jak dokładny jest pomiar ze zdjęcia?",
+            "Dokładność zależy głównie od zdjęcia. Fotografuj na wprost, z wzorcem w tej samej odległości od aparatu co mierzony przedmiot, i zaznaczaj wzorzec na całej długości. Pomyłka o 1 piksel przy wzorcu długości 500 pikseli to tylko 0,2% błędu, a lupa i zoom pozwalają trafić w krawędź co do piksela."
+      ],
+      [
+            "Dlaczego wynik różni się od rzeczywistego wymiaru?",
+            "Najczęstsze przyczyny to zdjęcie zrobione pod kątem (perspektywa skraca wymiary w głąb kadru), wzorzec leżący bliżej lub dalej od aparatu niż mierzony obiekt oraz zniekształcenia obiektywu szerokokątnego przy krawędziach kadru. Zrób zdjęcie prostopadle, z większej odległości, i mierz bliżej środka kadru."
+      ],
+      [
+            "Czy mogę obliczyć pole powierzchni ze zdjęcia?",
+            "Tak. Narzędzie Prostokąt podaje szerokość, wysokość i pole, Okrąg podaje średnicę i pole koła, a narzędzie Pole mierzy powierzchnię i obwód dowolnego wielokąta: wystarczy kliknąć kolejne wierzchołki. Wyniki są w mm², cm², m² lub calach kwadratowych."
+      ],
+      [
+            "Jak zmierzyć kąt na zdjęciu?",
+            "Wybierz narzędzie Kąt i kliknij kolejno koniec pierwszego ramienia, wierzchołek i koniec drugiego ramienia. Kąt jest podawany w stopniach i nie wymaga ustawiania skali."
+      ],
+      [
+            "Czy moje zdjęcie jest wysyłane na serwer?",
+            "Nie. Zdjęcie jest otwierane i przetwarzane wyłącznie w Twojej przeglądarce. Nie trafia na żaden serwer i znika po zamknięciu strony."
+      ],
+      [
+            "Jakie formaty zdjęć są obsługiwane?",
+            "Każdy format, który otwiera Twoja przeglądarka: JPG, PNG, WebP i GIF. Zdjęcia HEIC z iPhone’a otworzysz w Safari; w innych przeglądarkach zapisz je najpierw jako JPG. Zdjęcie możesz wczytać przyciskiem, przeciągnąć na stronę albo wkleić skrótem Ctrl+V."
+      ],
+      [
+            "Czy narzędzie działa na telefonie?",
+            "Tak. Na telefonie i tablecie powiększasz zdjęcie dwoma palcami, a punkty pomiaru zaznaczasz stuknięciem lub przeciągnięciem. Lupa pokazuje miejsce pod palcem."
+      ],
+      [
+            "Czy pomiar ze zdjęcia jest darmowy?",
+            "Tak, narzędzie jest bezpłatne, nie wymaga rejestracji ani instalacji. Wyniki możesz skopiować do schowka albo zapisać zdjęcie z naniesionymi wymiarami."
+      ]
+    ]
+  },
+  en: {
+    locale: 'en-US',
+    title: 'Measure from Photo',
+    docTitle: 'Measure from Photo online – measure objects in an image using a scale',
+    metaDesc: 'Free online tool to measure objects in a photo. Open an image, mark something of known length as the scale, and measure length, width, diameter, area and angles. Results in mm, cm, m, inches and feet, with no install and no upload.',
+    tagline: 'Mark a reference of known length, then measure everything else',
+    open: 'Open photo', undo: 'Undo', undoTitle: 'Undo (Ctrl+Z)',
+    export: 'Annotated image', demo: 'Example', langAria: 'Language',
+    toolsAria: 'Tools', stageAria: 'Photo to measure',
+    t_pan: 'Pan', t_calib: 'Scale', t_line: 'Line', t_rect: 'Rectangle', t_circle: 'Circle', t_poly: 'Area', t_angle: 'Angle',
+    tt_pan: 'Pan the view', tt_calib: 'Set the scale', tt_line: 'Line', tt_rect: 'Rectangle', tt_circle: 'Circle', tt_poly: 'Polygon area', tt_angle: 'Angle',
+    short_line: 'LINE', short_rect: 'RECT', short_circle: 'CIRC', short_poly: 'AREA', short_angle: 'ANGLE',
+    badge: '<b>Example photo.</b> Scale set on the ruler: 20 cm.',
+    zoomOut: 'Zoom out', zoomIn: 'Zoom in', fit: 'Fit to window', fitTitle: 'Fit (0)',
+    drop: 'Drop the photo here',
+    scaleH: 'Scale', drawCalib: 'Mark reference', calibLenLabel: 'Real length of the reference', calibUnitAria: 'Reference unit',
+    u_in_short: 'in', u_ft_short: 'ft',
+    unitLabel: 'Show results in',
+    u_mm: 'millimetres (mm)', u_cm: 'centimetres (cm)', u_m: 'metres (m)', u_in: 'inches (in)', u_ft: 'feet (ft)',
+    measH: 'Measurements', copy: 'Copy results', clear: 'Delete all',
+    tipsH: 'How to measure accurately',
+    tips: [
+      'The reference and the measured object should lie in the same plane, at the same distance from the camera.',
+      'Shoot straight on. A photo taken at an angle shortens dimensions that run into the frame.',
+      'Mark the reference along its full length: the longer it is, the smaller the error.',
+      'Wide-angle lenses bend the edges of the frame, so measure closer to the centre of the photo.',
+      'A magnifier appears while you mark points. Zoom in with the mouse wheel to hit an edge to the pixel.',
+      'You can drag the points of existing measurements. Shift snaps a line to 0°, 45° and 90°.'
+    ],
+    privacy: 'Your photo is processed only in your browser and is never uploaded.',
+    close: 'Close',
+    hint_pan: '<b>Pan:</b> drag the photo. The mouse wheel zooms at the cursor.',
+    hint_calib: '<b>Scale:</b> drag along an object of known length (e.g. a ruler), then enter its length in the panel on the right.',
+    hint_line: '<b>Line:</b> drag, or click the start and end points. Shift snaps to 0°/45°/90°.',
+    hint_rect: '<b>Rectangle:</b> drag from one corner to the opposite corner. Gives width, height and area.',
+    hint_circle: '<b>Circle:</b> click the centre and drag to the edge. Gives diameter and area.',
+    hint_poly: '<b>Area:</b> click each vertex in turn. Finish with a double-click, Enter, or a click on the first point.',
+    hint_angle: '<b>Angle:</b> click the end of the first arm, the vertex, then the end of the second arm.',
+    keys: 'Wheel: zoom · Space or right button + drag: pan · Esc: cancel · Delete: remove selected',
+    ref: 'reference', refEnter: 'reference: enter length', area: 'area', perim: 'perimeter',
+    st_none_h: 'Scale is not set',
+    st_none: 'Results are in pixels. Click “Mark reference” and drag along an object of known length.',
+    st_len_h: 'Enter the reference length', st_len: 'The marked reference is {px} px long.',
+    st_ok: 'drag the blue points to adjust',
+    empty: 'No measurements yet. Pick a tool on the left and mark an object on the photo.',
+    nameAria: 'Measurement name', del: 'Delete measurement',
+    toastCalib: 'Enter the real length of the marked reference',
+    toastNoUndo: 'Nothing to undo',
+    toastCleared: 'All measurements deleted. Undo: Ctrl+Z',
+    toastCopied: 'Results copied to clipboard',
+    toastNotImg: 'That is not an image file. Choose a JPG, PNG or WebP.',
+    toastLoaded: 'Photo loaded. First mark a reference of known length.',
+    toastFail: 'Could not open the file. Save the photo as JPG or PNG and try again.',
+    resTitle: 'Measurement results', resHint: 'Select the text and copy it (Ctrl+C).',
+    resScale: 'Scale: 1 {u} = {px} px (reference {len} {cu})', resNoScale: 'Scale: not set (results in pixels)',
+    expTitle: 'Annotated image',
+    expHint: 'Right-click the image (or long-press on a phone) and choose “Save image as”.',
+    expDl: 'Download PNG', expAlt: 'Photo with measurements drawn on it', expFile: 'measurement.png',
+    demo_pencil: 'Pencil', demo_coin: 'Coin', demo_note: 'Sticky note, side',
+    faqH: "Frequently asked questions",
+    faqIntro: "Measure from Photo works like a ruler laid over your picture. All you need is one object of known size in the photo: the tool uses it to convert pixels into millimetres, centimetres, metres, inches or feet.",
+    faq: [
+      [
+            "How do I measure an object in a photo?",
+            "Open the photo, choose the Scale tool and drag along an object of known length, such as a ruler. Enter its real length in the panel on the right. Then measure with the Line, Rectangle, Circle, Area and Angle tools; the results appear on the photo and in the list of measurements."
+      ],
+      [
+            "What can I use as a scale if I don’t have a ruler?",
+            "Any object of known size lying in the same plane as the object you want to measure. Good choices are a sheet of A4 paper (210 × 297 mm), US Letter paper (8.5 × 11 in), a bank card (85.6 × 54 mm), a US quarter (24.26 mm across) or an extended tape measure."
+      ],
+      [
+            "How accurate is measuring from a photo?",
+            "Accuracy depends mostly on the photo. Shoot straight on, keep the reference at the same distance from the camera as the object, and mark the reference along its full length. Missing by 1 pixel on a reference 500 pixels long is only a 0.2% error, and the magnifier and zoom let you hit an edge to the pixel."
+      ],
+      [
+            "Why does my result differ from the real size?",
+            "The usual causes are a photo taken at an angle (perspective shortens dimensions that run into the frame), a reference that is closer to or farther from the camera than the object, and wide-angle lens distortion near the edges of the frame. Shoot straight on, from further away, and measure near the centre of the frame."
+      ],
+      [
+            "Can I calculate area from a photo?",
+            "Yes. The Rectangle tool gives width, height and area, the Circle tool gives diameter and area, and the Area tool measures the area and perimeter of any polygon: just click each corner in turn. Results are in mm², cm², m² or square inches."
+      ],
+      [
+            "How do I measure an angle in a photo?",
+            "Choose the Angle tool and click the end of the first arm, the vertex, then the end of the second arm. The angle is shown in degrees and doesn’t need a scale."
+      ],
+      [
+            "Is my photo uploaded to a server?",
+            "No. The photo is opened and processed entirely in your browser. It is never sent to any server and is gone when you close the page."
+      ],
+      [
+            "Which image formats are supported?",
+            "Any format your browser can open: JPG, PNG, WebP and GIF. iPhone HEIC photos open in Safari; in other browsers save them as JPG first. You can open a photo with the button, drag it onto the page, or paste it with Ctrl+V."
+      ],
+      [
+            "Does it work on a phone?",
+            "Yes. On phones and tablets you zoom with two fingers and mark points by tapping or dragging. A magnifier shows the spot under your finger."
+      ],
+      [
+            "Is Measure from Photo free?",
+            "Yes. The tool is free, with no sign-up and nothing to install. You can copy the results to the clipboard or save the photo with the dimensions drawn on it."
+      ]
+    ]
+  }
+};
+
+(() => {
+const $ = s => document.querySelector(s);
+const canvas = $('#cv'), ctx = canvas.getContext('2d'), stage = $('#stage');
+const UNITS = { mm: 1, cm: 10, m: 1000, in: 25.4, ft: 304.8 };
+const KEYMAP = { pan: 'V', calib: 'S', line: 'L', rect: 'R', circle: 'C', poly: 'P', angle: 'A' };
+const COL = { item: '#ffc21a', calib: '#38c6f0' };
+
+/* ---------- language ---------- */
+function initialLang() {
+  try { const q = new URLSearchParams(location.search).get('lang'); if (I18N[q]) return q; } catch (_) {}
+  if (REMEMBER_LANG) { try { const s = localStorage.getItem('pomiar-lang'); if (I18N[s]) return s; } catch (_) {} }
+  if (DEFAULT_LANG === 'auto') return /^pl\b/i.test(navigator.language || '') ? 'pl' : 'en';
+  return I18N[DEFAULT_LANG] ? DEFAULT_LANG : 'pl';
+}
+let LANG = initialLang();
+const T = (k, vars) => {
+  let s = (I18N[LANG][k] ?? I18N.pl[k] ?? k);
+  if (vars) for (const v in vars) s = s.replace('{' + v + '}', vars[v]);
+  return s;
+};
+function applyLang(lang, save) {
+  LANG = lang;
+  if (save && REMEMBER_LANG) { try { localStorage.setItem('pomiar-lang', lang); } catch (_) {} }
+  document.documentElement.lang = lang;
+  document.title = T('docTitle');
+  const md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', T('metaDesc'));
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = T(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = T(el.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', T(el.dataset.i18nAria)));
+  document.querySelectorAll('[data-i18n-title]').forEach(el => el.setAttribute('title', T(el.dataset.i18nTitle)));
+  document.querySelectorAll('.tool').forEach(b => b.title = T('tt_' + b.dataset.tool) + ' (' + KEYMAP[b.dataset.tool] + ')');
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  $('#tips').innerHTML = ''; T('tips').forEach(t => { const li = document.createElement('li'); li.textContent = t; $('#tips').appendChild(li); });
+  const fl = $('#faqList'); fl.innerHTML = '';
+  T('faq').forEach(([q, a]) => { const it = document.createElement('div'); it.className = 'faq-item';
+    const dt = document.createElement('dt'); dt.textContent = q; const dd = document.createElement('dd'); dd.textContent = a;
+    it.append(dt, dd); fl.appendChild(it); });
+  if (S) { setHint(); renderAll(); draw(); }
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang, true)));
+
+let S = null;
+S = {
+  img: null, imgW: 0, imgH: 0, zoom: 1, ox: 0, oy: 0, cw: 0, ch: 0, dpr: 1,
+  tool: 'line', calib: null, calibLen: 20, calibUnit: 'cm', unit: 'cm',
+  items: [], draft: null, sel: null, nextId: 1, counters: {}, hist: [],
+  cursor: null, showLoupe: false, space: false
+};
+
+/* ---------- helpers ---------- */
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fmtN = (v, d) => v.toLocaleString(T('locale'), { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmtFree = v => v.toLocaleString(T('locale'), { maximumFractionDigits: 4 });
+const dec = v => { v = Math.abs(v); return v >= 1000 ? 0 : v >= 100 ? 1 : v >= 1 ? 2 : 3; };
+const itemName = it => it.name != null ? it.name : it.key ? T(it.key) : T('t_' + it.type) + ' ' + it.n;
+function mmPerPx() {
+  if (!S.calib || !(S.calibLen > 0)) return null;
+  const d = dist(S.calib.pts[0], S.calib.pts[1]);
+  return d >= 1 ? S.calibLen * UNITS[S.calibUnit] / d : null;
+}
+function fmtLen(px) {
+  const k = mmPerPx();
+  if (!k) return fmtN(px, px >= 100 ? 0 : 1) + ' px';
+  const v = px * k / UNITS[S.unit];
+  return fmtN(v, dec(v)) + ' ' + S.unit;
+}
+function fmtArea(px2) {
+  const k = mmPerPx();
+  if (!k) return fmtN(px2, 0) + ' px²';
+  const u = UNITS[S.unit], v = px2 * k * k / (u * u);
+  return fmtN(v, dec(v)) + ' ' + S.unit + '²';
+}
+function polyArea(p) { let s = 0; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; s += a.x * b.y - b.x * a.y; } return Math.abs(s) / 2; }
+function polyPerim(p, closed = true) { let s = 0; const n = closed ? p.length : p.length - 1; for (let i = 0; i < n; i++) s += dist(p[i], p[(i + 1) % p.length]); return s; }
+function angleDeg(a, v, b) {
+  const x1 = a.x - v.x, y1 = a.y - v.y, x2 = b.x - v.x, y2 = b.y - v.y;
+  const l = Math.hypot(x1, y1) * Math.hypot(x2, y2);
+  return l ? Math.acos(clamp((x1 * x2 + y1 * y2) / l, -1, 1)) * 180 / Math.PI : 0;
+}
+function constrain(a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y, ang = Math.atan2(dy, dx), st = Math.PI / 4;
+  const s = Math.round(ang / st) * st, L = Math.hypot(dx, dy) * Math.cos(ang - s);
+  return { x: a.x + L * Math.cos(s), y: a.y + L * Math.sin(s) };
+}
+function describe(type, pts) {
+  switch (type) {
+    case 'calib': {
+      const d = dist(pts[0], pts[1]);
+      return [S.calibLen > 0 ? T('ref') + ' ' + fmtFree(S.calibLen) + ' ' + S.calibUnit : T('refEnter'), fmtN(d, 1) + ' px'];
+    }
+    case 'line': return [fmtLen(dist(pts[0], pts[1]))];
+    case 'rect': {
+      const w = Math.abs(pts[1].x - pts[0].x), h = Math.abs(pts[1].y - pts[0].y);
+      return [fmtLen(w) + ' × ' + fmtLen(h), T('area') + ' ' + fmtArea(w * h)];
+    }
+    case 'circle': { const r = dist(pts[0], pts[1]); return ['⌀ ' + fmtLen(2 * r), T('area') + ' ' + fmtArea(Math.PI * r * r)]; }
+    case 'poly':
+      if (pts.length < 3) return [fmtLen(polyPerim(pts, false))];
+      return [T('area') + ' ' + fmtArea(polyArea(pts)), T('perim') + ' ' + fmtLen(polyPerim(pts))];
+    case 'angle':
+      if (pts.length < 3) return [fmtLen(dist(pts[0], pts[1]))];
+      return [fmtN(angleDeg(pts[0], pts[1], pts[2]), 1) + '°'];
+  }
+  return [];
+}
+
+/* ---------- view ---------- */
+const toScr = (p, v = S) => ({ x: p.x * v.zoom + v.ox, y: p.y * v.zoom + v.oy });
+const toImg = s => ({ x: (s.x - S.ox) / S.zoom, y: (s.y - S.oy) / S.zoom });
+function evPos(e) { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+function fit() {
+  if (!S.img || !S.cw) return;
+  const z = Math.min(S.cw / S.imgW, S.ch / S.imgH) * 0.94;
+  S.userView = false; S.zoom = z; S.ox = (S.cw - S.imgW * z) / 2; S.oy = (S.ch - S.imgH * z) / 2; draw();
+}
+function zoomAt(sx, sy, f) {
+  S.userView = true;
+  const z = clamp(S.zoom * f, 0.02, 64), k = z / S.zoom;
+  S.ox = sx - (sx - S.ox) * k; S.oy = sy - (sy - S.oy) * k; S.zoom = z; draw();
+}
+function resize() {
+  const r = stage.getBoundingClientRect(), first = !S.cw;
+  S.dpr = window.devicePixelRatio || 1; S.cw = r.width; S.ch = r.height;
+  canvas.width = Math.round(r.width * S.dpr); canvas.height = Math.round(r.height * S.dpr);
+  if (first || !S.userView) fit(); else draw();
+}
+let raf = 0;
+function draw() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); }
+
+function render() {
+  ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+  ctx.clearRect(0, 0, S.cw, S.ch);
+  $('#zoomInfo').textContent = Math.round(S.zoom * 100) + '%';
+  if (!S.img) return;
+  ctx.imageSmoothingEnabled = S.zoom < 3;
+  ctx.drawImage(S.img, S.ox, S.oy, S.imgW * S.zoom, S.imgH * S.zoom);
+  drawAnnotations(ctx, { zoom: S.zoom, ox: S.ox, oy: S.oy, bw: S.cw, bh: S.ch }, 1, true);
+  if (S.cursor && S.showLoupe) drawLoupe();
+}
+
+function drawAnnotations(c, v, u, interactive) {
+  if (S.calib) drawShape(c, v, u, 'calib', S.calib.pts, { sel: interactive && S.sel === 'calib', handles: interactive });
+  for (const it of S.items) drawShape(c, v, u, it.type, it.pts, { sel: interactive && S.sel === it.id, handles: interactive, name: interactive ? null : itemName(it) });
+  if (interactive && S.draft) drawShape(c, v, u, S.draft.type, S.draft.pts, { draft: true, handles: true });
+}
+
+function drawShape(c, v, u, type, pts, o) {
+  const sp = pts.map(p => toScr(p, v));
+  const col = type === 'calib' ? COL.calib : COL.item;
+  const w = (o.sel ? 2.8 : 2) * u;
+  const closed = type === 'rect' || type === 'circle' || (type === 'poly' && pts.length >= 3);
+  const path = () => {
+    c.beginPath();
+    if (type === 'line' || type === 'calib') {
+      const [a, b] = sp, L = dist(a, b) || 1, nx = -(b.y - a.y) / L * 7 * u, ny = (b.x - a.x) / L * 7 * u;
+      c.moveTo(a.x, a.y); c.lineTo(b.x, b.y);
+      c.moveTo(a.x + nx, a.y + ny); c.lineTo(a.x - nx, a.y - ny);
+      c.moveTo(b.x + nx, b.y + ny); c.lineTo(b.x - nx, b.y - ny);
+    } else if (type === 'rect') {
+      c.rect(Math.min(sp[0].x, sp[1].x), Math.min(sp[0].y, sp[1].y), Math.abs(sp[1].x - sp[0].x), Math.abs(sp[1].y - sp[0].y));
+    } else if (type === 'circle') {
+      c.arc(sp[0].x, sp[0].y, dist(sp[0], sp[1]), 0, Math.PI * 2);
+      c.moveTo(sp[0].x, sp[0].y); c.lineTo(sp[1].x, sp[1].y);
+    } else if (type === 'poly') {
+      sp.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y));
+      if (pts.length >= 3) c.closePath();
+    } else if (type === 'angle') {
+      sp.forEach((p, i) => i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y));
+      if (sp.length === 3) {
+        const vt = sp[1], s1 = Math.atan2(sp[0].y - vt.y, sp[0].x - vt.x), s2 = Math.atan2(sp[2].y - vt.y, sp[2].x - vt.x);
+        let d = s2 - s1; while (d > Math.PI) d -= 2 * Math.PI; while (d <= -Math.PI) d += 2 * Math.PI;
+        const r = Math.min(28 * u, dist(vt, sp[0]) * 0.5, dist(vt, sp[2]) * 0.5);
+        c.moveTo(vt.x + r * Math.cos(s1), vt.y + r * Math.sin(s1));
+        c.arc(vt.x, vt.y, r, s1, s1 + d, d < 0);
+      }
+    }
+  };
+  c.save(); c.lineJoin = 'round'; c.lineCap = 'round';
+  if (closed) { path(); c.fillStyle = type === 'calib' ? 'rgba(56,198,240,.12)' : 'rgba(255,194,26,.14)'; c.fill(); }
+  path(); c.strokeStyle = o.sel ? 'rgba(255,255,255,.95)' : 'rgba(0,0,0,.6)'; c.lineWidth = w + 3 * u; c.stroke();
+  path(); c.strokeStyle = col; c.lineWidth = w;
+  if (type === 'calib' || o.draft) c.setLineDash([7 * u, 5 * u]);
+  c.stroke(); c.setLineDash([]);
+
+  if (o.handles) {
+    const n = o.draft && type !== 'line' && type !== 'calib' && type !== 'rect' && type !== 'circle' ? sp.length - 1 : sp.length;
+    for (let i = 0; i < n; i++) {
+      const p = sp[i];
+      c.beginPath(); c.arc(p.x, p.y, (o.sel ? 5 : 3.5) * u, 0, Math.PI * 2);
+      c.fillStyle = o.sel ? '#fff' : col; c.fill(); c.lineWidth = 1.5 * u; c.strokeStyle = 'rgba(0,0,0,.75)'; c.stroke();
+    }
+    if (o.draft && type === 'poly' && pts.length >= 4) {
+      c.beginPath(); c.arc(sp[0].x, sp[0].y, 9 * u, 0, Math.PI * 2); c.strokeStyle = '#fff'; c.lineWidth = 1.5 * u; c.stroke();
+    }
+  }
+
+  // etykieta / label
+  let lines = describe(type, pts);
+  if (o.name) lines = [o.name, ...lines];
+  let lx, ly;
+  if (type === 'line' || type === 'calib' || (pts.length === 2 && (type === 'poly' || type === 'angle'))) {
+    const [a, b] = sp, L = dist(a, b) || 1;
+    let nx = -(b.y - a.y) / L, ny = (b.x - a.x) / L; if (ny > 0) { nx = -nx; ny = -ny; }
+    // odstęp: 14 px wolnego miejsca + połowa wymiaru etykiety w kierunku prostopadłym do linii
+    c.font = `500 ${12.5 * u}px "IBM Plex Mono", Consolas, monospace`;
+    const lw = Math.max(...lines.map(l => c.measureText(l).width)) + 17 * u, lh = lines.length * 16 * u + 7 * u;
+    const off = 14 * u + Math.abs(nx) * lw / 2 + Math.abs(ny) * lh / 2;
+    lx = (a.x + b.x) / 2 + nx * off; ly = (a.y + b.y) / 2 + ny * off;
+  } else if (type === 'rect') { lx = (sp[0].x + sp[1].x) / 2; ly = (sp[0].y + sp[1].y) / 2; }
+  else if (type === 'circle') { lx = sp[0].x; ly = sp[0].y - dist(sp[0], sp[1]) - 14 * u - (lines.length * 16 + 7) * u / 2; }
+  else if (type === 'poly') { lx = sp.reduce((s, p) => s + p.x, 0) / sp.length; ly = sp.reduce((s, p) => s + p.y, 0) / sp.length; }
+  else if (type === 'angle') {
+    const vt = sp[1], a1 = Math.atan2(sp[0].y - vt.y, sp[0].x - vt.x), a2 = Math.atan2(sp[2].y - vt.y, sp[2].x - vt.x);
+    const bx = Math.cos(a1) + Math.cos(a2), by = Math.sin(a1) + Math.sin(a2), bl = Math.hypot(bx, by) || 1;
+    lx = vt.x + bx / bl * 50 * u; ly = vt.y + by / bl * 50 * u;
+  }
+  drawLabel(c, lx, ly, lines, col, u, v);
+  c.restore();
+}
+
+function drawLabel(c, x, y, lines, col, u, v) {
+  c.font = `500 ${12.5 * u}px "IBM Plex Mono", Consolas, monospace`;
+  const lh = 16 * u, pad = 7 * u;
+  const w = Math.max(...lines.map(l => c.measureText(l).width)) + pad * 2 + 3 * u;
+  const h = lines.length * lh + pad;
+  let bx = x - w / 2, by = y - h / 2;
+  if (v.bw) { bx = clamp(bx, 4, Math.max(4, v.bw - w - 4)); by = clamp(by, 4, Math.max(4, v.bh - h - 4)); }
+  c.fillStyle = 'rgba(14,16,20,.86)';
+  c.beginPath(); if (c.roundRect) c.roundRect(bx, by, w, h, 4 * u); else c.rect(bx, by, w, h); c.fill();
+  c.fillStyle = col; c.fillRect(bx, by + 3 * u, 3 * u, h - 6 * u);
+  c.fillStyle = '#f3f5f8'; c.textBaseline = 'middle'; c.textAlign = 'left';
+  lines.forEach((l, i) => c.fillText(l, bx + pad + 2 * u, by + pad / 2 + lh * (i + 0.5)));
+}
+
+function drawLoupe() {
+  const s = S.cursor, p = toImg(s), R = 64, L = clamp(S.zoom * 4, 2, 48);
+  let cx = s.x + R + 26, cy = s.y - R - 26;
+  if (cx + R > S.cw - 4) cx = s.x - R - 26;
+  if (cy - R < 4) cy = s.y + R + 26;
+  const src = (2 * R) / L;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+  ctx.fillStyle = '#000'; ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(S.img, p.x - src / 2, p.y - src / 2, src, src, cx - R, cy - R, 2 * R, 2 * R);
+  ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(cx - R, cy); ctx.lineTo(cx - 6, cy); ctx.moveTo(cx + 6, cy); ctx.lineTo(cx + R, cy);
+  ctx.moveTo(cx, cy - R); ctx.lineTo(cx, cy - 6); ctx.moveTo(cx, cy + 6); ctx.lineTo(cx, cy + R); ctx.stroke();
+  ctx.strokeStyle = COL.item; ctx.lineWidth = 1; ctx.stroke();
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+}
+
+/* ---------- history ---------- */
+function snapshot() {
+  S.hist.push(JSON.stringify({ items: S.items, calib: S.calib, counters: S.counters, nextId: S.nextId }));
+  if (S.hist.length > 100) S.hist.shift();
+}
+function undo() {
+  if (S.draft) {
+    if (S.draft.type === 'poly' && S.draft.pts.length > 2) S.draft.pts.splice(S.draft.pts.length - 2, 1);
+    else S.draft = null;
+    draw(); return;
+  }
+  const h = S.hist.pop(); if (!h) { toast(T('toastNoUndo')); return; }
+  Object.assign(S, JSON.parse(h)); S.sel = null; renderAll(); draw();
+}
+
+/* ---------- interaction ---------- */
+const pointers = new Map();
+let action = null, pType = 'mouse';
+
+const selId = ref => ref === 'calib' ? 'calib' : ref.id;
+const refType = ref => ref === 'calib' ? 'calib' : ref.type;
+const refPts = ref => ref === 'calib' ? S.calib.pts : ref.pts;
+function hitHandle(s) {
+  const r = pType === 'touch' ? 20 : 10;
+  const list = S.items.map(it => ({ ref: it, pts: it.pts })).reverse();
+  if (S.calib) list.push({ ref: 'calib', pts: S.calib.pts });
+  list.sort((a, b) => (selId(b.ref) === S.sel) - (selId(a.ref) === S.sel));
+  for (const o of list) for (let i = 0; i < o.pts.length; i++) if (dist(toScr(o.pts[i]), s) < r) return { ref: o.ref, idx: i };
+  return null;
+}
+
+function setHint() { $('#hint').innerHTML = T('hint_' + S.tool) + '<span class="keys">' + T('keys') + '</span>'; }
+function setTool(t) {
+  S.tool = t; S.draft = null;
+  document.querySelectorAll('.tool').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tool === t)));
+  setHint();
+  canvas.style.cursor = t === 'pan' ? 'grab' : 'crosshair';
+  draw();
+}
+
+function startDraft(p) {
+  const t = S.tool; S.sel = null;
+  S.draft = { type: t, pts: [p, { ...p }], phase: (t === 'poly' || t === 'angle') ? 'click' : 'drag' };
+  if (S.draft.phase === 'drag') action = { kind: 'draw' };
+  S.showLoupe = true; renderList(); draw();
+}
+
+function draftClick(p, shift, s) {
+  const d = S.draft, two = d.type !== 'poly' && d.type !== 'angle';
+  if (two) { d.pts[1] = shift && (d.type === 'line' || d.type === 'calib') ? constrain(d.pts[0], p) : p; finishDraft(); return; }
+  if (d.type === 'poly' && d.pts.length >= 4 && dist(toScr(d.pts[0]), s) < 12) { d.pts.pop(); finishDraft(); return; }
+  const q = shift ? constrain(d.pts[d.pts.length - 2], p) : p;
+  d.pts[d.pts.length - 1] = q;
+  if (d.type === 'angle' && d.pts.length === 3) { finishDraft(); return; }
+  d.pts.push({ ...q }); draw();
+}
+
+function finishDraft() {
+  const d = S.draft; S.draft = null; S.showLoupe = false;
+  const pts = d.pts.filter((p, i, a) => i === 0 || dist(p, a[i - 1]) * S.zoom > 2);
+  const need = (d.type === 'poly' || d.type === 'angle') ? 3 : 2;
+  if (pts.length < need) { draw(); return; }
+  snapshot();
+  if (d.type === 'calib') {
+    S.calib = { pts }; S.sel = 'calib'; renderAll(); draw();
+    const inp = $('#calibLen'); inp.focus(); inp.select();
+    toast(T('toastCalib'));
+    setTool('line');
+    return;
+  }
+  S.counters[d.type] = (S.counters[d.type] || 0) + 1;
+  const it = { id: S.nextId++, type: d.type, pts, name: null, n: S.counters[d.type] };
+  S.items.push(it); S.sel = it.id; renderAll(); draw();
+}
+
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('pointerdown', e => {
+  pType = e.pointerType;
+  try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+  const s = evPos(e); pointers.set(e.pointerId, s);
+  if (!S.img) return;
+  if (pointers.size === 2) {
+    if (S.draft && S.draft.phase === 'drag') S.draft = null;
+    const [a, b] = [...pointers.values()];
+    action = { kind: 'pinch', d0: dist(a, b) || 1, m0: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, z0: S.zoom, ox0: S.ox, oy0: S.oy };
+    S.showLoupe = false; draw(); return;
+  }
+  if (pointers.size > 2) return;
+  const p = toImg(s); S.cursor = s;
+  if (e.button === 1 || e.button === 2 || S.tool === 'pan' || S.space) {
+    action = { kind: 'pan', s0: s, ox0: S.ox, oy0: S.oy }; canvas.style.cursor = 'grabbing'; return;
+  }
+  if (e.button !== 0) return;
+  if (S.draft) { draftClick(p, e.shiftKey, s); return; }
+  const h = hitHandle(s);
+  if (h) { snapshot(); action = { kind: 'handle', ...h }; S.sel = selId(h.ref); S.showLoupe = true; renderList(); draw(); return; }
+  startDraft(p);
+});
+
+canvas.addEventListener('pointermove', e => {
+  const s = evPos(e);
+  if (pointers.has(e.pointerId)) pointers.set(e.pointerId, s);
+  S.cursor = s;
+  if (!S.img) return;
+  if (action && action.kind === 'pinch') {
+    if (pointers.size < 2) return;
+    const [a, b] = [...pointers.values()], m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    const z = clamp(action.z0 * dist(a, b) / action.d0, 0.02, 64);
+    const ix = (action.m0.x - action.ox0) / action.z0, iy = (action.m0.y - action.oy0) / action.z0;
+    S.userView = true; S.zoom = z; S.ox = m.x - ix * z; S.oy = m.y - iy * z; draw(); return;
+  }
+  if (action && action.kind === 'pan') { S.userView = true; S.ox = action.ox0 + s.x - action.s0.x; S.oy = action.oy0 + s.y - action.s0.y; draw(); return; }
+  const p = toImg(s);
+  if (action && action.kind === 'handle') {
+    const pts = refPts(action.ref), t = refType(action.ref);
+    let q = p;
+    if (e.shiftKey && (t === 'line' || t === 'calib')) q = constrain(pts[1 - action.idx], p);
+    pts[action.idx] = q; S.showLoupe = true; updateValues(); draw(); return;
+  }
+  if (S.draft) {
+    const d = S.draft, last = d.pts.length - 1;
+    let q = p;
+    if (e.shiftKey && d.type !== 'rect' && d.type !== 'circle') q = constrain(d.pts[last - 1], p);
+    d.pts[last] = q; S.showLoupe = true; draw(); return;
+  }
+  canvas.style.cursor = hitHandle(s) ? 'move' : (S.tool === 'pan' || S.space ? 'grab' : 'crosshair');
+  if (S.showLoupe) { S.showLoupe = false; draw(); }
+});
+
+function endPointer(e) {
+  pointers.delete(e.pointerId);
+  if (action && action.kind === 'pinch') { if (pointers.size < 2) action = null; return; }
+  if (action && action.kind === 'draw' && S.draft) {
+    const d = S.draft;
+    if (dist(toScr(d.pts[0]), toScr(d.pts[1])) > 6) finishDraft(); else d.phase = 'click';
+  }
+  if (action && action.kind === 'handle') renderAll();
+  if (action && action.kind === 'pan') canvas.style.cursor = S.tool === 'pan' || S.space ? 'grab' : 'crosshair';
+  action = null;
+  if (!S.draft || pType === 'touch') S.showLoupe = false;
+  draw();
+}
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+canvas.addEventListener('pointerleave', () => { if (!action) { S.cursor = null; S.showLoupe = false; draw(); } });
+canvas.addEventListener('dblclick', () => {
+  const d = S.draft; if (!d || d.type !== 'poly') return;
+  d.pts.pop(); finishDraft();
+});
+canvas.addEventListener('wheel', e => {
+  e.preventDefault(); if (!S.img) return;
+  const s = evPos(e), dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+  zoomAt(s.x, s.y, Math.exp(-dy * 0.0015));
+}, { passive: false });
+
+window.addEventListener('keydown', e => {
+  if (e.target.matches('input, select, textarea')) { if (e.key === 'Escape' || (e.key === 'Enter' && e.target.type !== 'text')) e.target.blur(); return; }
+  if ($('#modal').classList.contains('open')) { if (e.key === 'Escape') closeModal(); return; }
+  if (e.code === 'Space') { S.space = true; canvas.style.cursor = 'grab'; e.preventDefault(); return; }
+  if (e.key === 'Escape') { if (S.draft) S.draft = null; else { S.sel = null; renderList(); } S.showLoupe = false; draw(); return; }
+  if (e.key === 'Enter' && S.draft && S.draft.type === 'poly') { S.draft.pts.pop(); finishDraft(); return; }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && S.sel != null) { e.preventDefault(); removeSel(S.sel); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const map = { v: 'pan', s: 'calib', l: 'line', r: 'rect', c: 'circle', p: 'poly', a: 'angle' };
+  const t = map[e.key.toLowerCase()]; if (t) { setTool(t); return; }
+  if (e.key === '0' || e.key === 'f') fit();
+  if (e.key === '+' || e.key === '=') zoomAt(S.cw / 2, S.ch / 2, 1.25);
+  if (e.key === '-') zoomAt(S.cw / 2, S.ch / 2, 0.8);
+});
+window.addEventListener('keyup', e => { if (e.code === 'Space') { S.space = false; if (!action) canvas.style.cursor = S.tool === 'pan' ? 'grab' : 'crosshair'; } });
+
+/* ---------- panel ---------- */
+function renderScale() {
+  const st = $('#scaleStatus'), k = mmPerPx();
+  st.innerHTML = '';
+  const b = document.createElement('b'), rest = document.createElement('span');
+  st.append(b, rest);
+  if (!S.calib) {
+    st.className = 'status warn'; b.textContent = T('st_none_h'); rest.textContent = T('st_none');
+  } else if (!k) {
+    st.className = 'status warn'; b.textContent = T('st_len_h');
+    rest.textContent = T('st_len', { px: fmtN(dist(S.calib.pts[0], S.calib.pts[1]), 1) });
+  } else {
+    const d = dist(S.calib.pts[0], S.calib.pts[1]), per = UNITS[S.unit] / k;
+    st.className = 'status ok';
+    b.className = 'mono'; b.textContent = '1 ' + S.unit + ' = ' + fmtN(per, per >= 100 ? 1 : 2) + ' px';
+    rest.innerHTML = '<span class="mono"></span> · ';
+    rest.firstChild.textContent = fmtN(d, 1) + ' px = ' + fmtFree(S.calibLen) + ' ' + S.calibUnit;
+    rest.append(T('st_ok'));
+  }
+}
+function renderList() {
+  const ul = $('#list'); ul.innerHTML = '';
+  $('#count').textContent = S.items.length;
+  if (!S.items.length) {
+    const li = document.createElement('li'); li.className = 'empty'; li.textContent = T('empty'); ul.appendChild(li);
+  }
+  for (const it of S.items) {
+    const li = document.createElement('li');
+    li.className = 'item' + (S.sel === it.id ? ' sel' : ''); li.dataset.id = it.id;
+    li.innerHTML = '<span class="kind"></span><input class="name" type="text"><button class="del" type="button">×</button><div class="vals"></div>';
+    li.querySelector('.kind').textContent = T('short_' + it.type);
+    const inp = li.querySelector('.name'); inp.id = 'name-' + it.id; inp.value = itemName(it); inp.setAttribute('aria-label', T('nameAria'));
+    inp.addEventListener('input', () => { it.name = inp.value; });
+    inp.addEventListener('focus', () => selectItem(it.id));
+    const del = li.querySelector('.del'); del.setAttribute('aria-label', T('del')); del.title = T('del');
+    del.addEventListener('click', ev => { ev.stopPropagation(); removeSel(it.id); });
+    li.querySelector('.vals').textContent = describe(it.type, it.pts).join(' · ');
+    li.addEventListener('click', ev => { if (!ev.target.closest('input,button')) selectItem(it.id); });
+    ul.appendChild(li);
+  }
+}
+function selectItem(id) {
+  S.sel = id;
+  document.querySelectorAll('.item').forEach(li => li.classList.toggle('sel', +li.dataset.id === id));
+  draw();
+}
+function updateValues() {
+  renderScale();
+  document.querySelectorAll('.item').forEach(li => {
+    const it = S.items.find(i => i.id === +li.dataset.id);
+    if (it) li.querySelector('.vals').textContent = describe(it.type, it.pts).join(' · ');
+  });
+}
+function renderAll() { renderScale(); renderList(); }
+function removeSel(id) {
+  snapshot();
+  if (id === 'calib') S.calib = null; else S.items = S.items.filter(i => i.id !== id);
+  S.sel = null; renderAll(); draw();
+}
+
+$('#calibLen').addEventListener('input', e => { S.calibLen = parseFloat(String(e.target.value).replace(',', '.')); updateValues(); draw(); });
+$('#calibUnit').addEventListener('change', e => { S.calibUnit = e.target.value; updateValues(); draw(); });
+$('#unit').addEventListener('change', e => { S.unit = e.target.value; updateValues(); draw(); });
+$('#drawCalib').addEventListener('click', () => setTool('calib'));
+document.querySelectorAll('.tool').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
+$('#zoomIn').addEventListener('click', () => zoomAt(S.cw / 2, S.ch / 2, 1.25));
+$('#zoomOut').addEventListener('click', () => zoomAt(S.cw / 2, S.ch / 2, 0.8));
+$('#fitBtn').addEventListener('click', fit);
+$('#undoBtn').addEventListener('click', undo);
+$('#clearBtn').addEventListener('click', () => {
+  if (!S.items.length) return;
+  snapshot(); S.items = []; S.sel = null; renderAll(); draw(); toast(T('toastCleared'));
+});
+
+function resultsText() {
+  const k = mmPerPx(), out = [];
+  out.push(k ? T('resScale', { u: S.unit, px: fmtN(UNITS[S.unit] / k, 2), len: fmtFree(S.calibLen), cu: S.calibUnit }) : T('resNoScale'));
+  for (const it of S.items) out.push(itemName(it) + '\t' + describe(it.type, it.pts).join('\t'));
+  return out.join('\n');
+}
+$('#copyBtn').addEventListener('click', async () => {
+  const t = resultsText();
+  try { await navigator.clipboard.writeText(t); toast(T('toastCopied')); }
+  catch (_) {
+    openModal(T('resTitle'), T('resHint'));
+    const ta = document.createElement('textarea'); ta.value = t; ta.readOnly = true; $('#modalBody').appendChild(ta); ta.focus(); ta.select();
+  }
+});
+
+$('#exportBtn').addEventListener('click', () => {
+  if (!S.img) return;
+  const sc = Math.min(1, 4096 / Math.max(S.imgW, S.imgH));
+  const W = Math.round(S.imgW * sc), H = Math.round(S.imgH * sc);
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'); x.drawImage(S.img, 0, 0, W, H);
+  drawAnnotations(x, { zoom: sc, ox: 0, oy: 0, bw: W, bh: H }, Math.max(1, Math.max(W, H) / 1100), false);
+  const url = c.toDataURL('image/png');
+  openModal(T('expTitle'), T('expHint'));
+  const a = document.createElement('a'); a.className = 'btn primary'; a.style.cssText = 'align-self:flex-start;margin-top:10px';
+  a.download = T('expFile'); a.href = url; a.textContent = T('expDl'); $('#modalBody').appendChild(a);
+  const img = new Image(); img.src = url; img.alt = T('expAlt'); img.style.marginTop = '10px';
+  $('#modalBody').appendChild(img);
+});
+
+function openModal(title, text) {
+  $('#modalTitle').textContent = title;
+  const body = $('#modalBody'); body.innerHTML = '';
+  const p = document.createElement('p'); p.textContent = text; body.appendChild(p);
+  $('#modal').classList.add('open'); $('#modalClose').focus();
+}
+function closeModal() { $('#modal').classList.remove('open'); }
+$('#modalClose').addEventListener('click', closeModal);
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+
+let toastT = 0;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+
+/* ---------- loading images ---------- */
+function setImage(img, w, h, demo) {
+  S.img = img; S.imgW = w; S.imgH = h;
+  S.items = []; S.calib = null; S.draft = null; S.sel = null; S.counters = {}; S.hist = []; S.nextId = 1;
+  $('#badge').style.display = demo ? '' : 'none';
+  fit(); renderAll();
+}
+function loadFile(file) {
+  if (!file) return;
+  if (file.type && !file.type.startsWith('image/')) { toast(T('toastNotImg')); return; }
+  const url = URL.createObjectURL(file), img = new Image();
+  img.onload = () => {
+    setImage(img, img.naturalWidth, img.naturalHeight, false);
+    setTool('calib');
+    toast(T('toastLoaded'));
+  };
+  img.onerror = () => toast(T('toastFail'));
+  img.src = url;
+}
+$('#file').addEventListener('change', e => { loadFile(e.target.files[0]); e.target.value = ''; });
+$('#openBtn').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#file').click(); } });
+['dragenter', 'dragover'].forEach(ev => stage.addEventListener(ev, e => { e.preventDefault(); stage.classList.add('dragging'); }));
+['dragleave', 'drop'].forEach(ev => stage.addEventListener(ev, e => { e.preventDefault(); stage.classList.remove('dragging'); }));
+stage.addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
+window.addEventListener('paste', e => {
+  const f = [...(e.clipboardData?.files || [])].find(f => f.type.startsWith('image/'));
+  if (f) loadFile(f);
+});
+
+/* ---------- demo photo ---------- */
+function mulberry32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const PX = 36; // px na cm w przykładowym zdjęciu / px per cm in the example photo
+const NOTE = { cx: 330, cy: 330, a: -0.09, s: 7.6 * PX };
+function makeDemo() {
+  const W = 1400, H = 900, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), rnd = mulberry32(11);
+  const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#a07852'); bg.addColorStop(1, '#7a573a');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 240; i++) {
+    const y = rnd() * H;
+    g.strokeStyle = rnd() < .5 ? `rgba(45,26,10,${.05 + rnd() * .09})` : `rgba(220,180,130,${.04 + rnd() * .07})`;
+    g.lineWidth = .6 + rnd() * 2.4; g.beginPath(); g.moveTo(0, y);
+    for (let x = 0; x <= W; x += 70) g.lineTo(x, y + Math.sin(x / 190 + i) * 6 + (rnd() - .5) * 3);
+    g.stroke();
+  }
+  const vg = g.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, H * .95);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.35)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  const shadow = () => { g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 18; g.shadowOffsetX = 6; g.shadowOffsetY = 8; };
+  const noShadow = () => { g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetX = 0; g.shadowOffsetY = 0; };
+
+  g.save(); g.translate(NOTE.cx, NOTE.cy); g.rotate(NOTE.a); shadow();
+  g.fillStyle = '#ffe36a'; g.fillRect(-NOTE.s / 2, -NOTE.s / 2, NOTE.s, NOTE.s); noShadow();
+  g.fillStyle = 'rgba(0,0,0,.05)'; g.fillRect(-NOTE.s / 2, -NOTE.s / 2, NOTE.s, 34);
+  g.strokeStyle = '#2b4fa8'; g.lineWidth = 2.4; g.lineCap = 'round';
+  for (let l = 0; l < 4; l++) { g.beginPath(); const y = -40 + l * 36; g.moveTo(-100, y); for (let x = -100; x < 60 + rnd() * 40; x += 8) g.lineTo(x, y + Math.sin(x / 5) * 4 * rnd()); g.stroke(); }
+  g.restore();
+
+  g.save(); shadow(); const cx = 1010, cy = 330, r = 1.2 * PX;
+  const cg = g.createRadialGradient(cx - 12, cy - 14, 4, cx, cy, r);
+  cg.addColorStop(0, '#f1f1ee'); cg.addColorStop(.7, '#b9bab6'); cg.addColorStop(1, '#8d8e8a');
+  g.fillStyle = cg; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill(); noShadow();
+  g.strokeStyle = 'rgba(70,70,68,.55)'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, r - 5, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = 'rgba(70,70,68,.6)'; g.font = '700 26px "IBM Plex Sans", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('2', cx, cy + 1);
+  g.restore();
+
+  g.save(); shadow(); const y = 500, x0 = 470, x1 = 1100, th = 0.75 * PX;
+  g.fillStyle = '#e8c39a'; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + 65, y - th / 2); g.lineTo(x0 + 65, y + th / 2); g.closePath(); g.fill(); noShadow();
+  g.fillStyle = '#2a2a2a'; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + 16, y - th / 2 * 16 / 65); g.lineTo(x0 + 16, y + th / 2 * 16 / 65); g.closePath(); g.fill();
+  const pg = g.createLinearGradient(0, y - th / 2, 0, y + th / 2);
+  pg.addColorStop(0, '#ffd23a'); pg.addColorStop(.35, '#f2b705'); pg.addColorStop(.36, '#d99a00'); pg.addColorStop(.7, '#f2b705'); pg.addColorStop(1, '#b87f00');
+  g.fillStyle = pg; g.fillRect(x0 + 65, y - th / 2, 1060 - x0 - 65, th);
+  const mg = g.createLinearGradient(0, y - th / 2, 0, y + th / 2); mg.addColorStop(0, '#eee'); mg.addColorStop(.5, '#9a9a9a'); mg.addColorStop(1, '#ddd');
+  g.fillStyle = mg; g.fillRect(1060, y - th / 2 - 1, 26, th + 2);
+  g.fillStyle = '#e88a8a'; g.beginPath(); if (g.roundRect) g.roundRect(1086, y - th / 2, x1 - 1086, th, [0, 5, 5, 0]); else g.rect(1086, y - th / 2, x1 - 1086, th); g.fill();
+  g.restore();
+
+  const rx0 = 130, ry = 680, rh = 92;
+  g.save(); shadow(); g.fillStyle = '#f3f0e4'; g.fillRect(rx0 - 20, ry, 30 * PX + 40, rh); noShadow();
+  g.fillStyle = 'rgba(0,0,0,.06)'; g.fillRect(rx0 - 20, ry + rh - 10, 30 * PX + 40, 10);
+  g.strokeStyle = '#1d1d1d'; g.fillStyle = '#1d1d1d'; g.font = '600 15px "IBM Plex Sans", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'top';
+  for (let i = 0; i <= 300; i++) {
+    const x = rx0 + i * PX / 10, len = i % 10 === 0 ? 28 : i % 5 === 0 ? 19 : 11;
+    g.lineWidth = i % 10 === 0 ? 1.4 : 1; g.beginPath(); g.moveTo(x, ry); g.lineTo(x, ry + len); g.stroke();
+    if (i % 10 === 0) g.fillText(String(i / 10), x, ry + 33);
+  }
+  g.font = '500 12px "IBM Plex Sans", sans-serif'; g.textAlign = 'left'; g.fillText('cm', rx0 + 4, ry + 58);
+  g.restore();
+  return c;
+}
+function loadDemo() {
+  const c = makeDemo();
+  setImage(c, c.width, c.height, true);
+  S.calibLen = 20; S.calibUnit = 'cm';
+  $('#calibLen').value = 20; $('#calibUnit').value = 'cm';
+  S.calib = { pts: [{ x: 130, y: 682 }, { x: 130 + 20 * PX, y: 682 }] };
+  const rot = (x, y) => ({ x: NOTE.cx + x * Math.cos(NOTE.a) - y * Math.sin(NOTE.a), y: NOTE.cy + x * Math.sin(NOTE.a) + y * Math.cos(NOTE.a) });
+  const h = NOTE.s / 2;
+  S.items = [
+    { id: 1, type: 'line', name: null, key: 'demo_pencil', pts: [{ x: 470, y: 500 }, { x: 1100, y: 500 }] },
+    { id: 2, type: 'circle', name: null, key: 'demo_coin', pts: [{ x: 1010, y: 330 }, { x: 1010 + 1.2 * PX, y: 330 }] },
+    { id: 3, type: 'line', name: null, key: 'demo_note', pts: [rot(-h, -h), rot(h, -h)] }
+  ];
+  S.nextId = 4;
+  setTool('line'); renderAll(); draw();
+}
+$('#demoBtn').addEventListener('click', loadDemo);
+
+/* ---------- init ---------- */
+applyLang(LANG, false);
+new ResizeObserver(resize).observe(stage);
+resize();
+loadDemo();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if ($('#badge').style.display !== 'none' && S.hist.length === 0) loadDemo(); else draw(); });
+})();
+</script>
+</body>
+</html>

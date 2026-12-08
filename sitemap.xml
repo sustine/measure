@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://measure.suntine.link/</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://measure.suntine.link/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://measure.suntine.link/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://measure.suntine.link/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://measure.suntine.link/?lang=en</loc>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://measure.suntine.link/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://measure.suntine.link/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://measure.suntine.link/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
